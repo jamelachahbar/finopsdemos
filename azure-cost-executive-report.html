@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure Cost Executive Review | November 2026</title>
+  <script>
+    document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 15px/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+    button { font: inherit; border: 1px solid var(--cp-border); border-radius: 0.625rem; background: var(--cp-surface); color: var(--cp-text); padding: 8px 14px; cursor: pointer; }
+    button:hover { border-color: var(--cp-accent); color: var(--cp-accent); }
+    button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 3px; }
+    a { color: var(--cp-link); }
+    .page { max-width: 1460px; margin: auto; padding: 32px 44px 24px; }
+    .topbar, .title-row, .section-head, .footer, .metric-line { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topbar { padding-bottom: 16px; border-bottom: 1px solid var(--cp-border); }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; }
+    .mark { width: 24px; height: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .mark i { background: var(--cp-accent); border-radius: 2px; }
+    .mark i:nth-child(2), .mark i:nth-child(3) { opacity: .42; }
+    .tools { display: flex; gap: 8px; }
+    .title-row { align-items: flex-start; margin: 28px 0 24px; }
+    .eyebrow { margin: 0 0 8px; color: var(--cp-accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; max-width: 820px; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.05em; font-weight: 600; }
+    h2 { margin-bottom: 0; font-size: 19px; line-height: 1.25; letter-spacing: -.025em; font-weight: 600; }
+    h3 { margin-bottom: 6px; font-size: 14px; }
+    .subhead, .muted { color: var(--cp-text-muted); }
+    .subhead { max-width: 760px; margin-bottom: 0; font-size: 14px; }
+    .small { font-size: 12px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid var(--cp-border); border-radius: 24px; background: var(--cp-surface); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cp-accent); }
+    .period { text-align: right; }
+    .period p { margin: 8px 0 0; font-size: 11px; }
+    .notice { display: flex; align-items: center; gap: 18px; border: 1px solid var(--cp-border); border-left: 4px solid var(--cp-warning); border-radius: 0 10px 10px 0; padding: 12px 16px; background: var(--cp-surface); margin-bottom: 20px; font-size: 12px; }
+    .notice strong { color: var(--cp-warning); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; flex-shrink: 0; }
+    .metrics { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .card { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; }
+    .metric { min-width: 0; padding: 22px; }
+    .metric.hero { background: var(--cp-text); border-color: var(--cp-text); color: var(--cp-bg); }
+    .metric.hero .label, .metric.hero .note { color: var(--cp-bg); opacity: .78; }
+    .label { margin-bottom: 10px; color: var(--cp-text-muted); font-size: 12px; font-weight: 600; }
+    .value { margin: 0; font-size: clamp(28px, 3vw, 39px); font-weight: 600; line-height: 1.05; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .note { margin: 12px 0 0; color: var(--cp-text-muted); font-size: 11px; }
+    .down { color: var(--cp-success); }
+    .warning { color: var(--cp-warning); }
+    .story-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .panel { min-width: 0; padding: 24px; }
+    .section-head { align-items: flex-start; margin-bottom: 18px; }
+    .section-head p { margin: 4px 0 0; }
+    .tag { border-radius: 6px; padding: 4px 8px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .chart { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart text { font-family: inherit; font-size: 11px; fill: var(--cp-text-muted); }
+    .chart .strong { font-weight: 700; fill: var(--cp-text); }
+    .gridline { stroke: var(--cp-border); stroke-dasharray: 3 5; }
+    .bar { fill: var(--cp-text-muted); }
+    .bar.peak { fill: var(--cp-accent); }
+    .bar.actual { fill: var(--cp-text); }
+    .bar.forecast { fill: var(--cp-accent-soft); stroke: var(--cp-accent); stroke-dasharray: 5 4; }
+    .bar.na { fill: var(--cp-surface-soft); stroke: var(--cp-border-strong); stroke-dasharray: 4 4; }
+    .legend { display: flex; justify-content: center; gap: 18px; margin-top: 6px; color: var(--cp-text-muted); font-size: 10px; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 2px; background: var(--cp-text-muted); }
+    .swatch.actual { background: var(--cp-text); }
+    .swatch.forecast { background: var(--cp-accent-soft); border: 1px dashed var(--cp-accent); }
+    .takeaway { display: grid; gap: 14px; }
+    .point { position: relative; padding-left: 17px; }
+    .point::before { content: ""; position: absolute; top: 8px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--cp-accent); }
+    .point p { margin: 0; color: var(--cp-text-muted); font-size: 12px; }
+    .point strong { display: block; margin-bottom: 4px; color: var(--cp-text); font-size: 14px; }
+    .bridge { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 20px; }
+    .rows { display: grid; gap: 11px; }
+    .driver { display: grid; grid-template-columns: minmax(110px, 1fr) auto; gap: 12px; align-items: center; }
+    .driver .name { min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
+    .driver .amt { text-align: right; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .driver .rail { grid-column: 1 / -1; height: 5px; background: var(--cp-surface-soft); border-radius: 3px; overflow: hidden; }
+    .driver .fill { height: 100%; border-radius: 3px; background: var(--cp-accent); }
+    .driver.offset .fill { background: var(--cp-text-muted); }
+    .driver small { font-weight: 400; color: var(--cp-text-muted); }
+    .agenda { margin-bottom: 20px; }
+    .agenda-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .action { border-right: 1px solid var(--cp-border); padding-right: 20px; }
+    .action:last-child { border: 0; padding: 0; }
+    .action .num { margin-bottom: 12px; color: var(--cp-accent); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+    .action p { margin: 8px 0 0; color: var(--cp-text-muted); font-size: 12px; }
+    .action .proof { color: var(--cp-text); font-weight: 600; font-size: 13px; }
+    details { padding: 18px 24px; margin-bottom: 20px; }
+    summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+    .table-scroll { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--cp-border); }
+    th { text-align: left; color: var(--cp-text-muted); font-weight: 600; }
+    td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+    .footer { align-items: flex-start; border-top: 1px solid var(--cp-border); padding-top: 14px; font-size: 10px; color: var(--cp-text-muted); }
+    .footer p { max-width: 840px; margin-bottom: 0; }
+    .footer .right { text-align: right; flex-shrink: 0; }
+    .error { border: 2px solid var(--cp-danger); padding: 12px; color: var(--cp-danger); }
+    @media (max-width: 1000px) {
+      .page { padding: 24px; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .story-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 20px 16px; }
+      .title-row, .footer { flex-direction: column; }
+      .period, .footer .right { text-align: left; }
+      .metrics, .bridge, .agenda-grid { grid-template-columns: 1fr; }
+      .action { border-right: 0; border-bottom: 1px solid var(--cp-border); padding: 0 0 18px; }
+      .notice { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .panel { padding: 20px 16px; }
+      .tools button { padding: 6px 10px; font-size: 12px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 9mm; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .page { max-width: none; padding: 0; }
+      .tools, details { display: none; }
+      .topbar { padding-bottom: 8px; }
+      .title-row { margin: 14px 0; }
+      h1 { font-size: 31px; }
+      .notice { margin-bottom: 12px; padding: 8px 12px; }
+      .metrics { grid-template-columns: 1.2fr 1fr 1fr 1fr; margin-bottom: 12px; gap: 10px; }
+      .metric, .panel { padding: 14px; }
+      .value { font-size: 29px; }
+      .story-grid { grid-template-columns: 1.55fr 1fr; gap: 12px; margin-bottom: 12px; }
+      .bridge, .agenda-grid { margin-bottom: 12px; }
+      .card, .notice { break-inside: avoid; }
+      .footer { font-size: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> FinOps / Management review</div>
+      <div class="tools"><button id="theme" type="button">Switch theme</button><button id="print" type="button">Print / PDF</button></div>
+    </div>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow">Azure subscription cost narrative</p>
+        <h1>October was the peak. November is the reset.</h1>
+        <p class="subhead">Demo subscription &middot; Illustrative data shows a September ramp, an October peak, and a projected November reduction. The reasons for the reduction would need owner validation.</p>
+      </div>
+      <div class="period">
+        <span class="badge">AUG 24 &ndash; NOV 24, 2026</span>
+        <p class="muted">USD &middot; Pre-tax &middot; Actual + forecast</p>
+      </div>
+    </header>
+    <aside class="notice">
+      <strong>Six-month request / data boundary</strong>
+      <span>This example illustrates a 92-day query window. June and July are unavailable; August includes only Aug 24–31. Use a Cost Management export when a report needs history beyond the tool's lookback window.</span>
+    </aside>
+    <section class="metrics" aria-label="Executive metrics">
+      <article class="card metric hero">
+        <p class="label">November forecast</p>
+        <p class="value">$1,600.00</p>
+        <p class="note">vs. $3,000.00 actual in October</p>
+      </article>
+      <article class="card metric">
+        <p class="label">Forecast change / vs October</p>
+        <p class="value down" id="forecast-change">-46.7%</p>
+        <p class="note">$1,400.00 lower projected spend</p>
+      </article>
+      <article class="card metric">
+        <p class="label">November actual / through Nov 24</p>
+        <p class="value">$1,200.00</p>
+        <p class="note">80% of month elapsed; Nov 24 is partial</p>
+      </article>
+      <article class="card metric">
+        <p class="label">October peak / Sep to Oct</p>
+        <p class="value">$3,000.00</p>
+        <p class="note">+$600.00 or 25.0% above September</p>
+      </article>
+    </section>
+    <section class="story-grid" aria-label="Cost trend story">
+      <article class="card panel">
+        <div class="section-head">
+          <div><h2>Six-month frame, three measurable phases</h2><p class="small muted">Unavailable periods remain blank; November combines actual and forecast.</p></div>
+          <span class="tag">MONTHLY COST</span>
+        </div>
+        <svg id="months" class="chart" viewBox="0 0 720 300" role="img" aria-labelledby="months-title months-desc">
+          <title id="months-title">Monthly Azure cost trend</title>
+          <desc id="months-desc">June and July are unavailable in this example. The August 24 to 31 window shows $120. September costs $2,400, October peaks at $3,000, and November is forecast at $1,600, including $1,200 actual.</desc>
+        </svg>
+        <div class="legend"><span><i class="swatch"></i> Actual month</span><span><i class="swatch actual"></i> Nov MTD actual</span><span><i class="swatch forecast"></i> Nov forecast remainder</span></div>
+      </article>
+      <article class="card panel">
+        <div class="section-head"><div><h2>Executive readout</h2><p class="small muted">What management should take away</p></div></div>
+        <div class="takeaway">
+          <div class="point"><strong>Ramp: September</strong><p>$2.40K in the first full month shown. API Management and Front Door account for most of the bill.</p></div>
+          <div class="point"><strong>Peak: October</strong><p>$3.00K. Service Bus, Virtual Machines, Container Apps and other services grew, despite $1.05K less API Management and Front Door spend.</p></div>
+          <div class="point"><strong>Reset: November</strong><p>$1.60K forecast. API Management, Front Door and VM charges are absent so far; check for resource or billing changes before treating the drop as permanent.</p></div>
+          <div class="point"><strong>Residual risk: Container Apps</strong><p>$480.00 MTD, already $40.00 above October's full-month total. This is the main cost-control target that has not reset.</p></div>
+        </div>
+      </article>
+    </section>
+    <section class="bridge" aria-label="Service drivers">
+      <article class="card panel">
+        <div class="section-head">
+          <div><h2>October step-up: largest increases vs September</h2><p class="small muted">Positive pressure that produced the October peak.</p></div>
+          <span class="tag">+$600.00 NET</span>
+        </div>
+        <div id="up-drivers" class="rows"></div>
+      </article>
+      <article class="card panel">
+        <div class="section-head">
+          <div><h2>Offsetting reductions: lower spend vs September</h2><p class="small muted">These changes masked part of the underlying growth.</p></div>
+          <span class="tag">OCTOBER</span>
+        </div>
+        <div id="down-drivers" class="rows"></div>
+        <p class="note">“Absent” means no billable charges were visible in the queried month, not that every underlying resource was deleted.</p>
+      </article>
+    </section>
+    <section class="card panel agenda" aria-labelledby="agenda-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Decisions for management</p><h2 id="agenda-title">Protect the reset. Validate the economics.</h2></div>
+        <span class="tag">NEXT 30 DAYS</span>
+      </div>
+      <div class="agenda-grid">
+        <article class="action">
+          <div class="num">01 / ATTRIBUTION</div>
+          <h3>Confirm why November spend fell</h3>
+          <p class="proof">API Management, Front Door and VM charges are $0 MTD.</p>
+          <p>Ask service owners whether this is permanent removal, delayed usage, trial credits, or an incomplete billing signal. Management should not treat the reset as durable until confirmed.</p>
+        </article>
+        <article class="action">
+          <div class="num">02 / COST CONTROL</div>
+          <h3>Set a Container Apps cost-down plan</h3>
+          <p class="proof">$480.00 MTD; 40.0% of November actual spend.</p>
+          <p>Prioritize the two demo worker apps, set minReplicas to 0 where safe, and rightsize after measuring utilization. The $96.00 in sample idle charges is not a guarantee of future savings.</p>
+        </article>
+        <article class="action">
+          <div class="num">03 / COMMITMENT</div>
+          <h3>Recheck Savings Plan after stabilization</h3>
+          <p class="proof">Example estimates: $40.00/mo at 1Y; $55.00/mo at 3Y.</p>
+          <p>Confirm the reason for the November change, then rerun the recommendation on stable usage. A lower baseline may leave some of the hourly commitment unused.</p>
+        </article>
+      </div>
+    </section>
+    <details class="card">
+      <summary>View sample monthly costs and service breakdown</summary>
+      <div class="table-scroll">
+        <table aria-label="Monthly cost data"><thead><tr><th>Period</th><th>Actual USD</th><th>Forecast USD</th><th>Status</th></tr></thead><tbody id="monthly-table"></tbody></table>
+      </div>
+      <div class="table-scroll">
+        <table aria-label="Service driver data"><thead><tr><th>Service</th><th>September</th><th>October</th><th>November MTD</th><th>Oct vs Sep</th></tr></thead><tbody id="service-table"></tbody></table>
+      </div>
+    </details>
+    <footer class="footer">
+      <p>Fictional data for demonstrating ARM Cost Management MCP reporting. This example does not query Azure. Forecasts and savings estimates illustrate the reporting format, not a bill or purchase recommendation.</p>
+      <p class="right">DEMO / SAMPLE DATA</p>
+    </footer>
+    <div id="error" class="error" role="alert" hidden></div>
+  </main>
+  <script>
+    "use strict";
+    const dollars = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+    const signed = value => `${value >= 0 ? "+" : "-"}${dollars(Math.abs(value))}`;
+    const data = {
+      months: [
+        { label: "Jun", availability: "Unavailable" },
+        { label: "Jul", availability: "Unavailable" },
+        { label: "Aug*", actual: 120, availability: "Aug 24–31 only" },
+        { label: "Sep", actual: 2400 },
+        { label: "Oct", actual: 3000 },
+        { label: "Nov", actual: 1200, forecast: 400, availability: "Partial + forecast" }
+      ],
+      services: [
+        {name:"API Management", sep:1400, oct:600, nov:0},
+        {name:"Service Bus", sep:0, oct:440, nov:300},
+        {name:"Virtual Machines", sep:20, oct:360, nov:0},
+        {name:"Azure Container Apps", sep:160, oct:440, nov:480},
+        {name:"Azure Front Door Service", sep:480, oct:230, nov:0},
+        {name:"Azure DevOps", sep:60, oct:180, nov:180},
+        {name:"Storage", sep:20, oct:110, nov:24},
+        {name:"Microsoft Defender for Cloud", sep:30, oct:140, nov:72},
+        {name:"Virtual Machines Licenses", sep:0, oct:90, nov:0},
+        {name:"Container Registry", sep:70, oct:60, nov:0},
+        {name:"Foundry Models", sep:70, oct:160, nov:0},
+        {name:"Load Balancer", sep:30, oct:20, nov:0},
+        {name:"Virtual Network", sep:30, oct:65, nov:60},
+        {name:"Azure Cognitive Search", sep:15, oct:55, nov:48},
+        {name:"Log Analytics", sep:15, oct:50, nov:36}
+      ]
+    };
+    function svgNode(svg, tag, attrs, textValue) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+      if (textValue !== undefined) node.textContent = textValue;
+      svg.append(node);
+      return node;
+    }
+    function addDriver(target, service, maximum, isOffset) {
+      const delta = service.oct - service.sep;
+      const row = document.createElement("div");
+      row.className = `driver${isOffset ? " offset" : ""}`;
+      const name = document.createElement("div");
+      name.className = "name";
+      name.textContent = service.name;
+      const amount = document.createElement("div");
+      amount.className = "amt";
+      amount.textContent = signed(delta);
+      const rail = document.createElement("div");
+      rail.className = "rail";
+      const fill = document.createElement("div");
+      fill.className = "fill";
+      fill.style.width = `${Math.abs(delta) / maximum * 100}%`;
+      rail.append(fill);
+      row.append(name, amount, rail);
+      document.getElementById(target).append(row);
+    }
+    function addTableRow(target, cells) {
+      const row = document.createElement("tr");
+      cells.forEach(value => { const cell = document.createElement("td"); cell.textContent = value; row.append(cell); });
+      document.getElementById(target).append(row);
+    }
+    function render() {
+      const chart = document.getElementById("months");
+      const max = 3600;
+      const x = index => 68 + index * 112;
+      const baseline = 250;
+      const y = value => baseline - value / max * 220;
+      [0, 1000, 2000, 3000].forEach(tick => {
+        svgNode(chart, "line", {x1:54, x2:690, y1:y(tick), y2:y(tick), class:"gridline"});
+        svgNode(chart, "text", {x:45, y:y(tick)+4, "text-anchor":"end"}, tick === 0 ? "$0" : `$${tick/1000}K`);
+      });
+      data.months.forEach((month, index) => {
+        const left = x(index);
+        const actual = month.actual ?? 0;
+        if (month.availability === "Unavailable") {
+          svgNode(chart, "rect", {x:left, y:y(650), width:54, height:650/max*220, rx:4, class:"bar na"});
+          svgNode(chart, "text", {x:left+27, y:y(325)-9, "text-anchor":"middle", class:"strong"}, "N/A");
+        } else if (month.forecast) {
+          svgNode(chart, "rect", {x:left, y:y(actual), width:54, height:baseline-y(actual), rx:4, class:"bar actual"});
+          svgNode(chart, "rect", {x:left, y:y(actual+month.forecast), width:54, height:y(actual)-y(actual+month.forecast), rx:4, class:"bar forecast"});
+          svgNode(chart, "text", {x:left+27, y:y(actual+month.forecast)-8, "text-anchor":"middle", class:"strong"}, dollars(actual+month.forecast));
+          svgNode(chart, "text", {x:left+27, y:y(actual)+16, "text-anchor":"middle", class:"strong"}, dollars(actual));
+        } else {
+          const className = month.label === "Oct" ? "bar peak" : "bar";
+          svgNode(chart, "rect", {x:left, y:y(actual), width:54, height:Math.max(2, baseline-y(actual)), rx:4, class:className});
+          svgNode(chart, "text", {x:left+27, y:y(actual)-8, "text-anchor":"middle", class:"strong"}, dollars(actual));
+        }
+        svgNode(chart, "text", {x:left+27, y:274, "text-anchor":"middle", class:"strong"}, month.label);
+      });
+      svgNode(chart, "text", {x:x(2)+27, y:292, "text-anchor":"middle"}, "* window starts Aug 24");
+      const deltas = data.services.map(service => ({...service, delta:service.oct-service.sep})).sort((a,b) => Math.abs(b.delta)-Math.abs(a.delta));
+      const increases = deltas.filter(item => item.delta > 0).slice(0, 6);
+      const reductions = deltas.filter(item => item.delta < 0).slice(0, 4);
+      increases.forEach(item => addDriver("up-drivers", item, Math.max(...increases.map(v=>Math.abs(v.delta))), false));
+      reductions.forEach(item => addDriver("down-drivers", item, Math.max(...reductions.map(v=>Math.abs(v.delta))), true));
+      addTableRow("monthly-table", ["June 2026", "Unavailable", "Unavailable", "Outside 92-day MCP window"]);
+      addTableRow("monthly-table", ["July 2026", "Unavailable", "Unavailable", "Outside 92-day MCP window"]);
+      addTableRow("monthly-table", ["Aug 24–31, 2026", dollars(data.months[2].actual), "—", "Available window only"]);
+      addTableRow("monthly-table", ["September 2026", dollars(data.months[3].actual), "—", "Complete visible month"]);
+      addTableRow("monthly-table", ["October 2026", dollars(data.months[4].actual), "—", "Complete visible month"]);
+      addTableRow("monthly-table", ["November 2026", dollars(data.months[5].actual), dollars(data.months[5].actual + data.months[5].forecast), "Actual through Nov 24 + forecast"]);
+      [...data.services].sort((a,b) => Math.abs(b.oct-b.sep)-Math.abs(a.oct-a.sep)).forEach(service => {
+        addTableRow("service-table", [service.name, dollars(service.sep), dollars(service.oct), dollars(service.nov), signed(service.oct-service.sep)]);
+      });
+    }
+    document.getElementById("theme").addEventListener("click", () => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    });
+    document.getElementById("print").addEventListener("click", () => window.print());
+    try { render(); } catch (error) {
+      const box = document.getElementById("error");
+      box.hidden = false;
+      box.textContent = `Dashboard error: ${error.message}`;
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
